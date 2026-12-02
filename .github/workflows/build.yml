@@ -1,6 +1,18 @@
 name: Build and Notify
 on:
   push:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'gradle/**'
+      - 'src/**'
+      - '.gitattributes'
+      - 'LICENSE'
+      - 'build.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - 'settings.gradle.kts'
+      - 'stonecutter.gradle.kts'
 
 jobs:
   build:
