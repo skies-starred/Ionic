@@ -1,7 +1,8 @@
 name: Build and Notify
 on:
   push:
-    paths:
+    branches: ["master"]
+    paths: &build_paths
       - '.github/workflows/build.yml'
       - 'gradle/**'
       - 'src/**'
@@ -13,6 +14,9 @@ on:
       - 'gradlew.bat'
       - 'settings.gradle.kts'
       - 'stonecutter.gradle.kts'
+
+  pull_request:
+    paths: *build_paths
 
 jobs:
   build:
