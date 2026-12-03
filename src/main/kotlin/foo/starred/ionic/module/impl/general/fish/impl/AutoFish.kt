@@ -65,7 +65,7 @@ object AutoFish : Module(
     private val `petswap$enabled` = petswap.switch("Enable auto pet swap").description("Automatically switches to selected pet after bobber touches water/lava").unique($$"petswap$enabled")
     private val `petswap$slot` by petswap.slider("Pet slot", 1, 1, 28)
 
-    private val blacklist = setOf("SOUL_WHIP", "FLAMING_FLAY")
+    private val blacklist = setOf("SOUL_WHIP", "FLAMING_FLAY", "GRAPPLING_HOOK")
 
     private var bobber: FishingHook? = null
     private var `fb$last` = 0
