@@ -4,6 +4,7 @@ package foo.starred.ionic.module.impl.general.fish.impl
 
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
+import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.player.movement.MovementPlayerAPI
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
@@ -156,6 +157,11 @@ object AutoFish : Module(
             if (hook.currentState != FishingHook.FishHookState.BOBBING && !hook.isInWater && !hook.isInLava) return@on
 
             petSwapped = true
+            if (!AutoPet.enabled) {
+                "Enable auto pet to use auto pet swap!".displayAsMod()
+                return@on
+            }
+
             AutoPet.swap(`petswap$slot`)
         }.runWhen(`petswap$enabled`.state)
     }
