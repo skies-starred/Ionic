@@ -15,6 +15,7 @@ import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.fish.action.AutoFishSwapAction
 import foo.starred.ionic.module.impl.general.fish.data.AutoFishSeaCreatureData
+import foo.starred.ionic.module.impl.general.pet.auto.impl.AutoPet
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
@@ -59,10 +60,15 @@ object AutoFish : Module(
     private val `fb$enabled` = fb.switch("Enable auto FB").description("Moves the player if you're wearing FB").unique($$"fb$enabled")
     private val `fb$move` by fb.slider("Move every", 20, 5, 40, "seconds")
 
+    private val petswap by config.group("Auto pet swap", false)
+    private val `petswap$enabled` = petswap.switch("Enable auto pet swap").description("Automatically switches to selected pet after bobber touches water/lava").unique($$"petswap$enabled")
+    private val `petswap$slot` by petswap.slider("Pet slot", 1, 1, 28)
+
     private val blacklist = setOf("SOUL_WHIP", "FLAMING_FLAY")
 
     private var bobber: FishingHook? = null
     private var `fb$last` = 0
+    private var petSwapped = false // one swap per rod cast
 
     init {
         on<EntityEvent.Load> {
@@ -73,6 +79,7 @@ object AutoFish : Module(
             if (!check()) return@on
 
             bobber = entity
+            petSwapped = false
         }
 
         on<EntityEvent.Update.Named> {
@@ -141,6 +148,16 @@ object AutoFish : Module(
 
             GenericPlayerAPI.use()
         }.runWhen(`recast$enabled`.state)
+
+        on<TickEvent.Client.Start> {
+            if (petSwapped) return@on
+
+            val hook = bobber ?: return@on
+            if (hook.currentState != FishingHook.FishHookState.BOBBING && !hook.isInWater && !hook.isInLava) return@on
+
+            petSwapped = true
+            AutoPet.swap(`petswap$slot`)
+        }.runWhen(`petswap$enabled`.state)
     }
 
     private fun use(remaining: Int, rotate: Boolean, slot: Int, yaw: Float, pitch: Float) {

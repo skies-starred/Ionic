@@ -52,13 +52,7 @@ object AutoPet : Module(
         command {
             "auto" / "pet" / int("slot", 1, 28) {
                 if (!enabled) return@int "Enable auto pet!".displayAsMod()
-                val int = int("slot")
-
-                slot = AutoPetSlot.ALL.getOrNull(int - 1) ?: return@int
-                delay = equipDelay + (0..variance).random()
-                swapping = true
-
-                MinecraftCommands.client("pets")
+                swap(int("slot"))
             }
         }
 
@@ -126,6 +120,16 @@ object AutoPet : Module(
 
             reset()
         }
+    }
+
+    fun swap(index: Int) {
+        if (!enabled) return
+
+        slot = AutoPetSlot.ALL.getOrNull(index - 1) ?: return
+        delay = equipDelay + (0..variance).random()
+        swapping = true
+
+        MinecraftCommands.client("pets")
     }
 
     private fun reset() {
