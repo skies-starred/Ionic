@@ -15,9 +15,6 @@ on:
       - 'settings.gradle.kts'
       - 'stonecutter.gradle.kts'
 
-  pull_request:
-    paths: *build_paths
-
 jobs:
   build:
     name: Build Project
