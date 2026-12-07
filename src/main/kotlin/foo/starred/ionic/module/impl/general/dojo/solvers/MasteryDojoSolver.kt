@@ -3,7 +3,7 @@ package foo.starred.ionic.module.impl.general.dojo.solvers
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
 import foo.starred.ionic.event.core.on
-import foo.starred.ionic.event.impl.BlockUpdateEvent
+import foo.starred.ionic.event.impl.LevelEvent
 import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.impl.general.dojo.impl.AutoDojo
 import foo.starred.kbus.extensions.runWhen
@@ -26,7 +26,7 @@ object MasteryDojoSolver {
     private var aimed: BlockPos? = null
 
     init {
-        on<BlockUpdateEvent> {
+        on<LevelEvent.Block.Update> {
             when {
                 //~ if >= 26.2 'Blocks.RED_WOOL' -> 'Blocks.WOOL.red()'
                 old.block == Blocks.RED_WOOL -> {
