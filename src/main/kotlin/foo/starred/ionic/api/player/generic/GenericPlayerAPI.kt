@@ -29,7 +29,7 @@ object GenericPlayerAPI {
     fun drop(all: Boolean = false) {
         val player = client.player ?: return
 
-        //~ if >= 26.4 'player.drop(all)' -> 'client.gameMode?.dropItem(player, all)'
+        //~ if >= 26.3 'player.drop(all)' -> 'client.gameMode?.dropItem(player, all)'
         player.drop(all)
     }
 
