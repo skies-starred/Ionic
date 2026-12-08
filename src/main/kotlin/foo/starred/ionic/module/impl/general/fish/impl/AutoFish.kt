@@ -4,6 +4,7 @@ package foo.starred.ionic.module.impl.general.fish.impl
 
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
+import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.player.movement.MovementPlayerAPI
@@ -16,6 +17,7 @@ import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.fish.action.AutoFishSwapAction
 import foo.starred.ionic.module.impl.general.fish.data.AutoFishSeaCreatureData
+import foo.starred.ionic.module.impl.general.pet.auto.impl.AutoPet
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
@@ -61,6 +63,10 @@ object AutoFish : Module(
     private val `fb$enabled` = fb.switch("Enable auto FB").description("Moves the player if you're wearing FB").unique($$"fb$enabled")
     private val `fb$move` by fb.slider("Move every", 20, 5, 40, "seconds")
 
+    private val petswap by config.group("Auto pet swap", false)
+    private val `petswap$enabled` by petswap.switch("Enable auto pet swap").description("Automatically switches to selected pet after bobber touches water/lava")
+    private val `petswap$slot` by petswap.slider("Pet slot", 1, 1, 28)
+
     private val blacklist = setOf("SOUL_WHIP", "FLAMING_FLAY", "GRAPPLING_HOOK")
 
     private var bobber: FishingHook? = null
@@ -76,6 +82,18 @@ object AutoFish : Module(
             if (!check()) return@on
 
             bobber = entity
+            if (!`petswap$enabled`) return@on
+            if (!AutoPet.enabled) return@on "Enable auto pet to use auto pet swap!".displayAsMod()
+
+            IonicScheduler.sequence {
+                client((0..10).random())
+
+                val bobber = bobber ?: return@sequence
+                if (!await(20) { !bobber.isAlive || bobber.isInLava || (bobber.currentState == FishingHook.FishHookState.BOBBING && bobber.isInWater) }) return@sequence
+                if (!bobber.isAlive) return@sequence
+
+                AutoPet.swap(`petswap$slot`)
+            }
         }
 
         on<EntityEvent.Update.Named> {
