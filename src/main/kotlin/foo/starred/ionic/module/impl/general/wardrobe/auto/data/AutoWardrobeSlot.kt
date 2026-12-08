@@ -22,8 +22,7 @@ data class AutoWardrobeSlot(
         get() = client.player?.containerMenu?.slots?.getOrNull(index)
 
     val equipped: Boolean
-        //~ if >= 26.2 'Items.LIME_DYE' -> 'Items.DYE.lime()'
-        get() = slot?.item?.item == Items.LIME_DYE
+        get() = slot?.item?.item == Items.DYE.lime()
 
     companion object {
         val ALL = listOf(

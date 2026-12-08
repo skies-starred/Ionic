@@ -1,7 +1,8 @@
-package foo.starred.ionic.mixin.mixins.event.render.gui;
+package foo.starred.ionic.mixin.mixins.event.render.hud;
 
 import foo.starred.ionic.event.impl.GuiEvent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -10,9 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if < 26.4
 import net.minecraft.client.DeltaTracker;
 
-//~ if >= 26.2 'gui.Gui.class' -> 'gui.Hud.class'
-@Mixin(net.minecraft.client.gui.Gui.class)
-public abstract class GuiMixin {
+@Mixin(Hud.class)
+public abstract class HudMixin {
     @Inject(method = "extractRenderState", at = @At("HEAD"))
     //~ if >= 26.4 'GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, CallbackInfo ci'
     private void ionic$render$pre(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
@@ -24,10 +24,8 @@ public abstract class GuiMixin {
                     value = "INVOKE",
                     //? if >= 26.4 {
                     /*target = "Lnet/minecraft/client/gui/Hud;extractSleepOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
-                    *///?} elif >= 26.2 {
-                    /*target = "Lnet/minecraft/client/gui/Hud;extractSleepOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
                     *///?} else {
-                    target = "Lnet/minecraft/client/gui/Gui;extractSleepOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/Hud;extractSleepOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
                     //?}
             )
     )

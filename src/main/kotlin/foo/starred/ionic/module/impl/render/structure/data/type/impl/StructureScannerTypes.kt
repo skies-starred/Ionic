@@ -19,8 +19,7 @@ enum class StructureScannerTypes(
     val pattern: List<StructureStepBuilder>
 ) {
     KING(StructureScannerQuarter.GOBLIN, BlockPos(1, -1, 2), { StructureScanner.`filters$king` }, { StructureScanner.`colors$king` }, pattern {
-        //~ if >= 26.2 'Blocks.RED_WOOL' -> 'Blocks.WOOL.red()'
-        block(Blocks.RED_WOOL)
+        block(Blocks.WOOL.red())
         block(Blocks.DARK_OAK_STAIRS, 3)
     }),
 
@@ -50,10 +49,8 @@ enum class StructureScannerTypes(
         block(Blocks.STONE)
         block(Blocks.CLAY, 3)
         block(Blocks.OAK_LEAVES, 2)
-        //~ if >= 26.2 'Blocks.LIME_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.lime()'
-        block(Blocks.LIME_TERRACOTTA, 2)
-        //~ if >= 26.2 'Blocks.GREEN_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.green()'
-        block(Blocks.GREEN_TERRACOTTA)
+        block(Blocks.DYED_TERRACOTTA.lime(), 2)
+        block(Blocks.DYED_TERRACOTTA.green())
     }),
 
     BAL(StructureScannerQuarter.MAGMA, BlockPos(0, 1, 0), { StructureScanner.`filters$bal` }, { StructureScanner.`colors$bal` }, pattern {
@@ -74,8 +71,7 @@ enum class StructureScannerTypes(
         block(Blocks.POLISHED_ANDESITE)
         block(Blocks.STONE_BRICKS)
         block(Blocks.POLISHED_GRANITE)
-        //~ if >= 26.2 'Blocks.LIGHT_GRAY_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.lightGray()'
-        block(Blocks.LIGHT_GRAY_TERRACOTTA, 18)
+        block(Blocks.DYED_TERRACOTTA.lightGray(), 18)
         block(Blocks.JUNGLE_STAIRS)
         block(Blocks.GRANITE)
         block(Blocks.POLISHED_GRANITE)
@@ -86,8 +82,7 @@ enum class StructureScannerTypes(
         block(Blocks.JUNGLE_STAIRS)
         block(Blocks.JUNGLE_PLANKS)
         block(Blocks.GLOWSTONE)
-        //~ if >= 26.2 'Blocks.BROWN_CARPET' -> 'Blocks.CARPET.brown()'
-        block(Blocks.BROWN_CARPET)
+        block(Blocks.CARPET.brown())
         skip()
         block(Blocks.JUNGLE_SLAB)
         skip()
@@ -128,17 +123,14 @@ enum class StructureScannerTypes(
         block(Blocks.SPRUCE_STAIRS, 2)
         block(Blocks.JUNGLE_LOG, 3)
         block(Blocks.HAY_BLOCK)
-        //~ if >= 26.2 'Blocks.YELLOW_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.yellow()'
-        block(Blocks.YELLOW_TERRACOTTA)
+        block(Blocks.DYED_TERRACOTTA.yellow())
     }),
 
     GOLDEN_DRAGON(StructureScannerQuarter.ANY, BlockPos(0, -3, 5), { StructureScanner.`filters$dragon` }, { StructureScanner.`colors$dragon` }, pattern {
         block(Blocks.STONE)
-        //~ if >= 26.2 'Blocks.RED_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.red()'
-        block(Blocks.RED_TERRACOTTA, 3)
+        block(Blocks.DYED_TERRACOTTA.red(), 3)
         block(Blocks.PLAYER_HEAD)
-        //~ if >= 26.2 'Blocks.RED_WOOL' -> 'Blocks.WOOL.red()'
-        block(Blocks.RED_WOOL)
+        block(Blocks.WOOL.red())
     }),
 
     WORM_FISHING(StructureScannerQuarter.WORM_FISHING, BlockPos.ZERO, { StructureScanner.`filters$worms` }, { StructureScanner.`colors$worms` }, pattern {
@@ -163,9 +155,7 @@ enum class StructureScannerTypes(
     companion object {
         private val common = setOf(
             Blocks.STONE, Blocks.AIR, Blocks.STONE_BRICKS, Blocks.COBBLESTONE, Blocks.BEDROCK,
-            //~ if >= 26.2 'Blocks.RED_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.red()'
-            //~ if >= 26.2 'Blocks.LIGHT_GRAY_TERRACOTTA' -> 'Blocks.DYED_TERRACOTTA.lightGray()'
-            Blocks.LAVA, Blocks.BARRIER, Blocks.CLAY, Blocks.LIGHT_GRAY_TERRACOTTA, Blocks.RED_TERRACOTTA,
+            Blocks.LAVA, Blocks.BARRIER, Blocks.CLAY, Blocks.DYED_TERRACOTTA.lightGray(), Blocks.DYED_TERRACOTTA.red(),
             Blocks.POLISHED_GRANITE, Blocks.POLISHED_ANDESITE, Blocks.DARK_OAK_STAIRS, Blocks.NETHERRACK
         )
     }
