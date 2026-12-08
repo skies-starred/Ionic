@@ -20,6 +20,7 @@ Ionic currently supports:
 - Auto clicker
 - Auto combine books
 - Auto conversation
+- Auto deployable
 - Auto dojo
 - Auto experiments
 - Auto fish
@@ -53,7 +54,6 @@ Ionic currently supports:
 
 ### Slayer
 - Anti boss grief
-- Auto deployable
 - Auto dagger
 - Auto soulcry
 - Auto twilight

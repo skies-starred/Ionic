@@ -1,6 +1,6 @@
 @file:Suppress("UNUSED")
 
-package foo.starred.ionic.module.impl.slayer.deployable.impl
+package foo.starred.ionic.module.impl.general.deployable.impl
 
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
@@ -11,7 +11,7 @@ import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
 import foo.starred.ionic.event.impl.SlayerEvent
 import foo.starred.ionic.module.base.Module
-import foo.starred.ionic.module.impl.slayer.deployable.data.AutoDeployableEntries
+import foo.starred.ionic.module.impl.general.deployable.data.AutoDeployableEntries
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
 
 @LoadableIonicModule
@@ -19,11 +19,13 @@ import foo.starred.kontext.abstraction.inventory.MinecraftInventory
 object AutoDeployable : Module(
     "Auto deployable",
     "Automatically uses deployables if they're in your inventory.",
-    ConfigCategory.SLAYER
+    ConfigCategory.GENERAL
 ) {
     private val swapDelay by config.slider("Swap delay", 2, 1, 5, "ticks")
     private val clickDelay by config.slider("Click delay", 2, 1, 5, "ticks")
     private val delayVariance by config.slider("Delay Variance", 3, 0, 5, "ticks")
+
+    private val slayer by config.switch("Swap on slayer spawn", true)
 
     private val _unused by config.information("Command to swap: <red>/ionic auto deployable")
 
@@ -36,6 +38,7 @@ object AutoDeployable : Module(
         }
 
         on<SlayerEvent.Boss.Spawn> {
+            if (!slayer) return@on
             if (!slayerInfo.owned) return@on
 
             swap()

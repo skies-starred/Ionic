@@ -1,4 +1,4 @@
-package foo.starred.ionic.module.impl.slayer.deployable.data
+package foo.starred.ionic.module.impl.general.deployable.data
 
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
 import foo.starred.kontext.api.item.extension.get
