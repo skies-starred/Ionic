@@ -23,8 +23,6 @@ data class AutoPetSlot(
         get() = slot?.item?.get(DataComponents.LORE)?.lines()?.any { it.string.contains("Click to despawn!") } == true
 
     companion object {
-        // 4 rows x 7 cols: 10-16, 19-25, 28-34, 37-43
-        // only the first row has keybinds
         val ALL = listOf(
             AutoPetSlot(10) { key0 },
             AutoPetSlot(11) { key1 },

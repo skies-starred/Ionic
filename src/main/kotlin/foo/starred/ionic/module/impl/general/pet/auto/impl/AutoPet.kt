@@ -7,7 +7,6 @@ import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.command.command
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
-import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
 import foo.starred.ionic.event.impl.GuiEvent
 import foo.starred.ionic.event.impl.InputEvent
@@ -29,7 +28,6 @@ object AutoPet : Module(
     ConfigCategory.GENERAL
 ) {
     private val equipDelay by config.slider("Equip delay", 1, 1, 8, "ticks")
-    private val closeDelay by config.slider("Close delay", 1, 1, 8, "ticks")
     private val variance by config.slider("Max delay variety", 1, 1, 5, "ticks")
 
     private val keybinds by config.group("Keybinds")
@@ -52,6 +50,7 @@ object AutoPet : Module(
         command {
             "auto" / "pet" / int("slot", 1, 28) {
                 if (!enabled) return@int "Enable auto pet!".displayAsMod()
+
                 swap(int("slot"))
             }
         }
@@ -91,16 +90,8 @@ object AutoPet : Module(
             val slot = slot ?: return@on
             if (slot.slot?.item?.isEmpty != false) return@on
 
-            val id = player.containerMenu.containerId
             if (!slot.equipped) {
-                MinecraftGui.click(id, slot.index)
-            }
-
-            IonicScheduler.client(closeDelay + (0..variance).random(), true) {
-                val player = client.player ?: return@client
-                if (player.containerMenu.containerId != id) return@client
-
-                player.closeContainer()
+                MinecraftGui.click(player.containerMenu.containerId, slot.index)
             }
 
             reset()
