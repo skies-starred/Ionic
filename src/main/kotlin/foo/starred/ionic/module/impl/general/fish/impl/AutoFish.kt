@@ -180,9 +180,10 @@ object AutoFish : Module(
     }
 
     private fun check(): Boolean {
+        if (PresetSkyBlockIsland.THE_CATACOMBS.active) return false
         if (PresetSkyBlockIsland.KUUDRA.active) return false
-        val player = client.player ?: return false
 
+        val player = client.player ?: return false
         val held = player.mainHandItem.takeIf { !it.isEmpty } ?: return false
         if (held.item != Items.FISHING_ROD) return false
 
