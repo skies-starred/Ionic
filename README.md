@@ -7,6 +7,13 @@ A  very cool "QoL" mod that's focused on general and slayer "QoL" features!
 - Discord: https://discord.gg/3KnxwHRn2x
 - Issues: please make reports in the discord instead of GitHub issues
 
+## Minecraft versions
+
+Ionic currently supports:
+- 26.2
+- 26.3
+- 26.4
+
 ## Features
 
 ### General
@@ -22,7 +29,9 @@ A  very cool "QoL" mod that's focused on general and slayer "QoL" features!
 - Auto loadout
 - Auto ragnarock
 - Auto refill
+- Auto pet
 - Auto sell
+- Auto sphinx
 - Auto sprint
 - Auto wardrobe
 - Crystal hollow triggerbot
@@ -39,6 +48,7 @@ A  very cool "QoL" mod that's focused on general and slayer "QoL" features!
 - Ghost ESP
 - Pest ESP
 - Rat ESP
+- Structure scanner
 - Trajectories
 
 ### Slayer
@@ -53,4 +63,5 @@ A  very cool "QoL" mod that's focused on general and slayer "QoL" features!
 ### Dungeons
 - Auto close chest
 - Auto superboom
+- Auto ultimate
 - World border interact
