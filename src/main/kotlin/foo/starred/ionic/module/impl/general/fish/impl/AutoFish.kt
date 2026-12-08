@@ -4,6 +4,7 @@ package foo.starred.ionic.module.impl.general.fish.impl
 
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
+import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.player.movement.MovementPlayerAPI
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
@@ -179,8 +180,10 @@ object AutoFish : Module(
     }
 
     private fun check(): Boolean {
-        val player = client.player ?: return false
+        if (PresetSkyBlockIsland.THE_CATACOMBS.active) return false
+        if (PresetSkyBlockIsland.KUUDRA.active) return false
 
+        val player = client.player ?: return false
         val held = player.mainHandItem.takeIf { !it.isEmpty } ?: return false
         if (held.item != Items.FISHING_ROD) return false
 
