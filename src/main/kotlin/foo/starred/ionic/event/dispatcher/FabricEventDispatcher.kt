@@ -2,6 +2,7 @@ package foo.starred.ionic.event.dispatcher
 
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.event.impl.*
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
@@ -31,6 +32,14 @@ object FabricEventDispatcher {
 
         ClientPlayConnectionEvents.DISCONNECT.register { _, _ ->
             LocationEvent.Server.Disconnect.post()
+        }
+
+        ClientChunkEvents.CHUNK_LOAD.register { _, chunk ->
+            LevelEvent.Chunk.Load(chunk).post()
+        }
+
+        ClientChunkEvents.CHUNK_UNLOAD.register { _, chunk ->
+            LevelEvent.Chunk.Unload(chunk).post()
         }
 
         ClientEntityEvents.ENTITY_LOAD.register { entity, _ ->

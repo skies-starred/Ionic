@@ -5,6 +5,7 @@ package foo.starred.ionic.module.impl.general.fish.impl
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
+import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.player.movement.MovementPlayerAPI
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
@@ -56,6 +57,7 @@ object AutoFish : Module(
     private val `ability$clicks` by ability.slider("Number of clicks", 2, 1, 20)
     private val `ability$spread` by ability.slider("Look back variation", 2, 0, 10, "degrees")
     private val `ability$recast` by ability.slider("Recast delay", 4, 0, 20, "ticks")
+    private val `ability$every` by ability.slider("Catches before ability", 1, 1, 10)
 
     private val fb by config.group("Auto FB", false)
     private val `fb$enabled` = fb.switch("Enable auto FB").description("Moves the player if you're wearing FB").unique($$"fb$enabled")
@@ -70,6 +72,7 @@ object AutoFish : Module(
     private var bobber: FishingHook? = null
     private var `fb$last` = 0
     private var petSwapped = false // one swap per rod cast
+    private var `ability$catches` = 0
 
     init {
         on<EntityEvent.Load> {
@@ -106,6 +109,7 @@ object AutoFish : Module(
 
         on<MessageEvent.Chat.Receive> {
             if (AutoFishSeaCreatureData.find(stripped) == null) return@on
+            if (++`ability$catches` % `ability$every` != 0) return@on
 
             val selected = AutoFishSwapAction.entries.getOrNull(`ability$type`) ?: return@on
             val slot = selected.tryFind() ?: return@on
@@ -199,8 +203,10 @@ object AutoFish : Module(
     }
 
     private fun check(): Boolean {
-        val player = client.player ?: return false
+        if (PresetSkyBlockIsland.THE_CATACOMBS.active) return false
+        if (PresetSkyBlockIsland.KUUDRA.active) return false
 
+        val player = client.player ?: return false
         val held = player.mainHandItem.takeIf { !it.isEmpty } ?: return false
         if (held.item != Items.FISHING_ROD) return false
 

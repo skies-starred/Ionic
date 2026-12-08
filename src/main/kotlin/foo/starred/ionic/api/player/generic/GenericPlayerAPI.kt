@@ -26,6 +26,13 @@ object GenericPlayerAPI {
         GenericInputState.press(key, false)
     }
 
+    fun drop(all: Boolean = false) {
+        val player = client.player ?: return
+
+        //~ if >= 26.3 'player.drop(all)' -> 'client.gameMode?.dropItem(player, all)'
+        player.drop(all)
+    }
+
     fun swing(overwrite: Boolean = false) {
         val player = client.player ?: return
         //~ if >= 26.3 'player.swinging' -> 'player.isSwinging'
