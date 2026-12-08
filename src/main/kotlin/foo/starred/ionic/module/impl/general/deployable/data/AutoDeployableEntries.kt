@@ -11,7 +11,9 @@ enum class AutoDeployableEntries {
     OVERFLUX_POWER_ORB,
     WARNING_FLARE,
     MANA_FLUX_POWER_ORB,
-    RADIANT_POWER_ORB;
+    RADIANT_POWER_ORB,
+    WILL_O_WISP,
+    TOTEM_OF_CORRUPTION;
 
     companion object {
         fun find(): Int? {
