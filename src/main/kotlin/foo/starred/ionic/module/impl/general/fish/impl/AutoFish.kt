@@ -64,14 +64,13 @@ object AutoFish : Module(
     private val `fb$move` by fb.slider("Move every", 20, 5, 40, "seconds")
 
     private val petswap by config.group("Auto pet swap", false)
-    private val `petswap$enabled` = petswap.switch("Enable auto pet swap").description("Automatically switches to selected pet after bobber touches water/lava").unique($$"petswap$enabled")
+    private val `petswap$enabled` by petswap.switch("Enable auto pet swap").description("Automatically switches to selected pet after bobber touches water/lava")
     private val `petswap$slot` by petswap.slider("Pet slot", 1, 1, 28)
 
     private val blacklist = setOf("SOUL_WHIP", "FLAMING_FLAY", "GRAPPLING_HOOK")
 
     private var bobber: FishingHook? = null
     private var `fb$last` = 0
-    private var petSwapped = false // one swap per rod cast
     private var `ability$catches` = 0
 
     init {
@@ -83,7 +82,18 @@ object AutoFish : Module(
             if (!check()) return@on
 
             bobber = entity
-            petSwapped = false
+            if (!`petswap$enabled`) return@on
+            if (!AutoPet.enabled) return@on "Enable auto pet to use auto pet swap!".displayAsMod()
+
+            IonicScheduler.sequence {
+                client((0..10).random())
+
+                val bobber = bobber ?: return@sequence
+                if (!await(20) { !bobber.isAlive || bobber.isInLava || (bobber.currentState == FishingHook.FishHookState.BOBBING && bobber.isInWater) }) return@sequence
+                if (!bobber.isAlive) return@sequence
+
+                AutoPet.swap(`petswap$slot`)
+            }
         }
 
         on<EntityEvent.Update.Named> {
@@ -153,21 +163,6 @@ object AutoFish : Module(
 
             GenericPlayerAPI.use()
         }.runWhen(`recast$enabled`.state)
-
-        on<TickEvent.Client.Start> {
-            if (petSwapped) return@on
-
-            val hook = bobber ?: return@on
-            if (hook.currentState != FishingHook.FishHookState.BOBBING && !hook.isInWater && !hook.isInLava) return@on
-
-            petSwapped = true
-            if (!AutoPet.enabled) {
-                "Enable auto pet to use auto pet swap!".displayAsMod()
-                return@on
-            }
-
-            AutoPet.swap(`petswap$slot`)
-        }.runWhen(`petswap$enabled`.state)
     }
 
     private fun use(remaining: Int, rotate: Boolean, slot: Int, yaw: Float, pitch: Float) {
