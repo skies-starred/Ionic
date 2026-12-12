@@ -62,6 +62,6 @@ object LeftClickEtherwarp : Module(
     }
 
     private fun ItemStack.etherwarp(): Boolean {
-        return customData()?.getBoolean("ethermerge")?.orElse(false) == true || get<GenericKontextItemDataResolver.UUID, String>() == "ETHERWARP_CONDUIT"
+        return customData()?.getBoolean("ethermerge")?.orElse(false) == true || get<GenericKontextItemDataResolver.ID, String>() == "ETHERWARP_CONDUIT"
     }
 }
