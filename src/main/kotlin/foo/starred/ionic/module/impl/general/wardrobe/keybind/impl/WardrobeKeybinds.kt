@@ -19,6 +19,7 @@ import foo.starred.kontext.abstraction.input.impl.GenericInputState
 import foo.starred.kontext.abstraction.input.impl.KeyboardInputState
 import foo.starred.kontext.abstraction.input.impl.MouseInputState
 import foo.starred.kontext.api.data.Observable
+import foo.starred.kontext.api.format.extension.string.stripped
 
 @LoadableIonicModule
 @IonicModuleScope(skyblock = true)
@@ -128,7 +129,8 @@ object WardrobeKeybinds : Module(
         if (!autoClose) return
         IonicScheduler.client((1..3).random(), true) {
             val player = client.player ?: return@client
-            if (player.containerMenu.containerId != id) return@client
+            val title = MinecraftGui.screen?.title?.stripped() ?: return@client
+            if (!menuRegex.matches(title)) return@client
 
             player.closeContainer()
         }

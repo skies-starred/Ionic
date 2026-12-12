@@ -101,7 +101,8 @@ object AutoWardrobe : Module(
 
             IonicScheduler.client(closeDelay + (0..variance).random(), true) {
                 val player = client.player ?: return@client
-                if (player.containerMenu.containerId != id) return@client
+                val title = MinecraftGui.screen?.title?.stripped() ?: return@client
+                if (!menuRegex.matches(title)) return@client
 
                 player.closeContainer()
             }
