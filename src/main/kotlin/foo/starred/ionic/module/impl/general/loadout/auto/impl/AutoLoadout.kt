@@ -95,6 +95,10 @@ object AutoLoadout : Module(
 
             val player = client.player ?: return@on
             val slot = slot ?: return@on
+            if (delay > 0) {
+                delay--
+                return@on
+            }
             if (slot.slot?.item?.isEmpty != false) return@on
 
             val id = player.containerMenu.containerId
