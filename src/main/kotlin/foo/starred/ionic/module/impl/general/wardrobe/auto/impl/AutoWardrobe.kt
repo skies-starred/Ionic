@@ -90,12 +90,13 @@ object AutoWardrobe : Module(
                 return@on
             }
 
-            val player = client.player ?: return@on
-            val slot = slot ?: return@on
             if (delay > 0) {
                 delay--
                 return@on
             }
+
+            val player = client.player ?: return@on
+            val slot = slot ?: return@on
             if (slot.slot?.item?.isEmpty != false) return@on
 
             val id = player.containerMenu.containerId
