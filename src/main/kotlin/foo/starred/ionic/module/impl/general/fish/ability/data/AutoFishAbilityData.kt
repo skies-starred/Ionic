@@ -1,4 +1,4 @@
-package foo.starred.ionic.module.impl.general.fish.action
+package foo.starred.ionic.module.impl.general.fish.ability.data
 
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
 import foo.starred.ionic.api.time.IonicScheduler
@@ -8,7 +8,7 @@ import foo.starred.kontext.api.format.impl.string.StringFormatter
 import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
 
-enum class AutoFishSwapAction(val rotate: Boolean) {
+enum class AutoFishAbilityData(val rotate: Boolean) {
     HYPERION(true),
     FIRE_VEIL_WAND(false),
     SOUL_WHIP(false),
@@ -25,7 +25,7 @@ enum class AutoFishSwapAction(val rotate: Boolean) {
     }
 
     companion object {
-        fun action(action: AutoFishSwapAction, slot: Int, block: (yaw: Float, pitch: Float, slot: Int) -> Unit) {
+        fun action(ability: AutoFishAbilityData, slot: Int, block: (yaw: Float, pitch: Float, slot: Int) -> Unit) {
             val player = client.player ?: return
 
             val yaw = player.yRot
@@ -34,7 +34,7 @@ enum class AutoFishSwapAction(val rotate: Boolean) {
             val last = MinecraftInventory.selected
             MinecraftInventory.selected = slot
 
-            if (!action.rotate) {
+            if (!ability.rotate) {
                 IonicScheduler.client((2..4).random(), true) {
                     block.invoke(yaw, pitch, last)
                 }

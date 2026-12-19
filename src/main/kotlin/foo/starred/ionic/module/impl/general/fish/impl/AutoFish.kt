@@ -4,33 +4,24 @@ package foo.starred.ionic.module.impl.general.fish.impl
 
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
-import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
-import foo.starred.ionic.api.player.movement.MovementPlayerAPI
-import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
 import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
 import foo.starred.ionic.event.impl.EntityEvent
-import foo.starred.ionic.event.impl.MessageEvent
 import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.base.Module
-import foo.starred.ionic.module.impl.general.fish.action.AutoFishSwapAction
-import foo.starred.ionic.module.impl.general.fish.data.AutoFishSeaCreatureData
-import foo.starred.ionic.module.impl.general.pet.auto.impl.AutoPet
+import foo.starred.ionic.module.impl.general.fish.extra.AutoFishPetSwap
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.client
-import foo.starred.kontext.abstraction.inventory.MinecraftInventory
 import foo.starred.kontext.api.format.extension.string.stripped
 import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
 import net.minecraft.tags.FluidTags
-import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.projectile.FishingHook
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.HitResult
-import kotlin.random.Random
 
 @LoadableIonicModule
 @IonicModuleScope(skyblock = true)
@@ -48,30 +39,18 @@ object AutoFish : Module(
     private val `recast$enabled` = recast.switch("Enable auto recast").description("Checks if the fishing rod is already being used, and uses it if not").unique($$"recast$enabled")
     private val `recast$check` by recast.switch("Recast check")
     private val `recast$checkInterval` by recast.slider("Check interval", 300, 1, 600, "ticks")
-    private val `recast$delay` by recast.slider("Recast delay", 1, 0, 10, "ticks")
+    private val `recast$delay` by recast.slider("Recast delay", 4, 0, 10, "ticks")
     private val `recast$variance` by recast.slider("Delay variance", 0, 0, 5, "ticks")
 
-    private val ability by config.group("Auto ability", false)
-    private val `ability$enabled` = ability.switch("Enable auto ability").description("Automatically uses items like Hyperion").unique($$"hyperion$enabled")
-    private val `ability$type` by ability.selector("Selected ability", AutoFishSwapAction.entries.map { it.display })
-    private val `ability$clicks` by ability.slider("Number of clicks", 2, 1, 20)
-    private val `ability$spread` by ability.slider("Look back variation", 2, 0, 10, "degrees")
-    private val `ability$recast` by ability.slider("Recast delay", 4, 0, 20, "ticks")
-    private val `ability$every` by ability.slider("Catches before ability", 1, 1, 10)
-
-    private val fb by config.group("Auto FB", false)
-    private val `fb$enabled` = fb.switch("Enable auto FB").description("Moves the player if you're wearing FB").unique($$"fb$enabled")
-    private val `fb$move` by fb.slider("Move every", 20, 5, 40, "seconds")
-
-    private val petswap by config.group("Auto pet swap", false)
-    private val `petswap$enabled` by petswap.switch("Enable auto pet swap").description("Automatically switches to selected pet after bobber touches water/lava")
-    private val `petswap$slot` by petswap.slider("Pet slot", 1, 1, 28)
+    val ability by config.group("Auto ability", false)
+    val frozen by config.group("Auto frozen blaze", false)
+    val petswap by config.group("Auto pet swap", false)
 
     private val blacklist = setOf("SOUL_WHIP", "FLAMING_FLAY", "GRAPPLING_HOOK")
 
     private var bobber: FishingHook? = null
-    private var `fb$last` = 0
-    private var `ability$catches` = 0
+
+    var paused: Boolean = false
 
     init {
         on<EntityEvent.Load> {
@@ -81,19 +60,9 @@ object AutoFish : Module(
             if (entity.owner != player) return@on
             if (!check()) return@on
 
+            paused = false
             bobber = entity
-            if (!`petswap$enabled`) return@on
-            if (!AutoPet.enabled) return@on "Enable auto pet to use auto pet swap!".displayAsMod()
-
-            IonicScheduler.sequence {
-                client((0..10).random())
-
-                val bobber = bobber ?: return@sequence
-                if (!await(20) { !bobber.isAlive || bobber.isInLava || (bobber.currentState == FishingHook.FishHookState.BOBBING && bobber.isInWater) }) return@sequence
-                if (!bobber.isAlive) return@sequence
-
-                AutoPet.swap(`petswap$slot`)
-            }
+            AutoFishPetSwap.swap(entity)
         }
 
         on<EntityEvent.Update.Named> {
@@ -103,10 +72,20 @@ object AutoFish : Module(
             if (component.stripped() != "!!!") return@on
             if (entity.distanceTo(hook) > 2f) return@on
 
-            val delay = (`pull$delay` + (0..`pull$variance`).random()).coerceAtLeast(0)
-            IonicScheduler.client(delay, true) {
+            IonicScheduler.sequence {
+                client(`pull$delay` + (0..`pull$variance`).random(), true)
                 GenericPlayerAPI.use()
-                recast()
+
+                if (!`recast$enabled`.value) return@sequence
+                client(2 + `recast$delay` + (0..`recast$variance`).random(), true)
+
+                if (paused) return@sequence
+                if (!check()) return@sequence
+
+                val player = client.player ?: return@sequence
+                if (player.fishing?.currentState == FishingHook.FishHookState.BOBBING) return@sequence
+
+                GenericPlayerAPI.use()
             }
         }
 
@@ -116,43 +95,6 @@ object AutoFish : Module(
 
             bobber = null
         }
-
-        on<MessageEvent.Chat.Receive> {
-            if (AutoFishSeaCreatureData.find(stripped) == null) return@on
-            if (++`ability$catches` % `ability$every` != 0) return@on
-
-            val selected = AutoFishSwapAction.entries.getOrNull(`ability$type`) ?: return@on
-            val slot = selected.tryFind() ?: return@on
-
-            selected.action(slot) { yaw, pitch, last ->
-                use(`ability$clicks`, selected.rotate, last, yaw, pitch)
-            }
-        }.runWhen(`ability$enabled`.state)
-
-        on<TickEvent.Client.Start> {
-            if (++`fb$last` < `fb$move` * 20) return@on
-            `fb$last` = 0
-
-            val player = client.player ?: return@on
-            if (player.getItemBySlot(EquipmentSlot.HEAD).get<GenericKontextItemDataResolver.ID, String>() != "FROZEN_BLAZE_HELMET") return@on
-
-            val boolean = Random.nextBoolean()
-            val first = if (boolean) MovementPlayerAPI::left else MovementPlayerAPI::right
-            val second = if (boolean) MovementPlayerAPI::right else MovementPlayerAPI::left
-
-            IonicScheduler.sequence {
-                client((1..3).random(), true)
-                first(true)
-
-                val random = (1..3).random()
-                client(random, true)
-                first(false)
-                second(true)
-
-                client(random, true)
-                second(false)
-            }
-        }.runWhen(`fb$enabled`.state)
 
         on<TickEvent.Client.Start> {
             if (!`recast$check`) return@on
@@ -165,39 +107,7 @@ object AutoFish : Module(
         }.runWhen(`recast$enabled`.state)
     }
 
-    private fun use(remaining: Int, rotate: Boolean, slot: Int, yaw: Float, pitch: Float) {
-        IonicScheduler.sequence {
-            repeat(remaining.coerceAtLeast(1)) {
-                GenericPlayerAPI.use()
-                client((2..5).random(), true)
-            }
-
-            MinecraftInventory.selected = slot
-
-            if (rotate) {
-                RotationPlayerAPI.smooth(yaw + (Random.nextFloat() * 2f - 1f) * `ability$spread`, pitch + (Random.nextFloat() * 2f - 1f) * `ability$spread`, 150)
-            }
-
-            client(`ability$recast`, true)
-            recast()
-        }
-    }
-
-    private fun recast() {
-        if (!`recast$enabled`.value) return
-
-        val recast = 2 + `recast$delay` + (0..`recast$variance`).random()
-        IonicScheduler.client(recast, true) {
-            if (!check()) return@client
-
-            val player = client.player ?: return@client
-            if (player.fishing?.currentState == FishingHook.FishHookState.BOBBING) return@client
-
-            GenericPlayerAPI.use()
-        }
-    }
-
-    private fun check(): Boolean {
+    fun check(): Boolean {
         if (PresetSkyBlockIsland.THE_CATACOMBS.active) return false
         if (PresetSkyBlockIsland.KUUDRA.active) return false
 
