@@ -17,6 +17,7 @@ kontext = "2026.12.3"
 cascade = "2026.12.2"
 parallax = "2026.12.1"
 updater = "2026.12.1"
+parallax = "2026.12.2"
 
 [libraries]
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
