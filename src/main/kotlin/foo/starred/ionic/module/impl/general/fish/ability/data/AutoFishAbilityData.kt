@@ -16,17 +16,14 @@ enum class AutoFishAbilityData(val rotate: Boolean) {
 
     val display: String = StringFormatter.titleCased(name)
 
-    fun tryFind(): Int? {
-        return MinecraftInventory.hotbar?.indexOfFirst { it.get<GenericKontextItemDataResolver.ID, String>() == name }?.takeIf { it != -1 }
-    }
-
-    fun action(slot: Int, block: (yaw: Float, pitch: Float, slot: Int) -> Unit) {
-        action(this, slot, block)
+    fun action(block: (ability: AutoFishAbilityData, yaw: Float, pitch: Float, slot: Int) -> Unit) {
+        action(this, block)
     }
 
     companion object {
-        fun action(ability: AutoFishAbilityData, slot: Int, block: (yaw: Float, pitch: Float, slot: Int) -> Unit) {
+        fun action(ability: AutoFishAbilityData, block: (ability: AutoFishAbilityData, yaw: Float, pitch: Float, slot: Int) -> Unit) {
             val player = client.player ?: return
+            val slot = MinecraftInventory.hotbar?.indexOfFirst { it.get<GenericKontextItemDataResolver.ID, String>() == ability.name }?.takeIf { it != -1 } ?: return
 
             val yaw = player.yRot
             val pitch = player.xRot
@@ -36,7 +33,7 @@ enum class AutoFishAbilityData(val rotate: Boolean) {
 
             if (!ability.rotate) {
                 IonicScheduler.client((2..4).random(), true) {
-                    block.invoke(yaw, pitch, last)
+                    block.invoke(ability, yaw, pitch, last)
                 }
 
                 return
@@ -46,7 +43,7 @@ enum class AutoFishAbilityData(val rotate: Boolean) {
                 if (it != null) return@invokeOnCompletion
 
                 IonicScheduler.client((2..4).random(), true) {
-                    block.invoke(yaw, pitch, last)
+                    block.invoke(ability, yaw, pitch, last)
                 }
             }
         }

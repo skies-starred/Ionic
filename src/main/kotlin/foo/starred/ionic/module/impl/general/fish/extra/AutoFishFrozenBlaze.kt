@@ -9,6 +9,7 @@ import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.impl.general.fish.impl.AutoFish
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.client
+import foo.starred.kontext.api.data.Observable.Companion.and
 import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
 import net.minecraft.world.entity.EquipmentSlot
@@ -51,6 +52,6 @@ object AutoFishFrozenBlaze {
                 second(false)
                 RotationPlayerAPI.smooth(yaw, pitch, 150)
             }
-        }.runWhen(enabled.state)
+        }.runWhen(AutoFish.observable and enabled.state)
     }
 }

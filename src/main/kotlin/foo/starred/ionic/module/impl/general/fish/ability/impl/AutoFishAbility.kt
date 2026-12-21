@@ -5,22 +5,23 @@ package foo.starred.ionic.module.impl.general.fish.ability.impl
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
+import foo.starred.ionic.api.skyblock.fishing.impl.FishingAPI
 import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.event.core.on
-import foo.starred.ionic.event.impl.MessageEvent
 import foo.starred.ionic.module.impl.general.fish.ability.data.AutoFishAbilityData
-import foo.starred.ionic.module.impl.general.fish.data.creatures.AutoFishSeaCreatureData
+import foo.starred.ionic.event.impl.FishingEvent
 import foo.starred.ionic.module.impl.general.fish.impl.AutoFish
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
+import foo.starred.kontext.api.data.Observable.Companion.and
 import net.minecraft.world.entity.projectile.FishingHook
 import kotlin.random.Random
 
 @LoadableIonicModule
 object AutoFishAbility {
     private val enabled = AutoFish.ability.switch("Enable auto ability").description("Automatically uses items like Hyperion").unique($$"ability$enabled")
-    private val type by AutoFish.ability.selector("Selected ability", AutoFishAbilityData.entries.map { it.display }).unique($$"ability$type")
+    private val ability by AutoFish.ability.selector("Selected ability", AutoFishAbilityData.entries.map { it.display }).unique($$"ability$type")
     private val pause by AutoFish.ability.switch("Pause on rare creature").unique($$"ability$pause")
     private val clicks by AutoFish.ability.slider("Number of clicks", 2, 1, 20).unique($$"ability$clicks")
     private val spread by AutoFish.ability.slider("Look back variation", 2, 0, 10, "degrees").unique($$"ability$spread")
@@ -30,10 +31,8 @@ object AutoFishAbility {
     private var catches = 0
 
     init {
-        on<MessageEvent.Chat.Receive> {
-            val (_, creature) = AutoFishSeaCreatureData.find(stripped) ?: return@on
-
-            if (pause && creature.special) {
+        on<FishingEvent.Caught.Creature> {
+            if (pause && creature.rare) {
                 AutoFish.paused = true
                 return@on
             }
@@ -42,10 +41,7 @@ object AutoFishAbility {
                 return@on
             }
 
-            val selected = AutoFishAbilityData.entries.getOrNull(type) ?: return@on
-            val slot = selected.tryFind() ?: return@on
-
-            selected.action(slot) { yaw, pitch, last ->
+            AutoFishAbilityData.entries.getOrNull(ability)?.action { ability, yaw, pitch, last ->
                 IonicScheduler.sequence {
                     repeat(clicks.coerceAtLeast(1)) {
                         GenericPlayerAPI.use()
@@ -54,12 +50,12 @@ object AutoFishAbility {
 
                     MinecraftInventory.selected = last
 
-                    if (selected.rotate) {
+                    if (ability.rotate) {
                         RotationPlayerAPI.smooth(yaw + (Random.nextFloat() * 2f - 1f) * spread, pitch + (Random.nextFloat() * 2f - 1f) * spread, 150)
                     }
 
                     client(recast, true)
-                    if (!AutoFish.check()) return@sequence
+                    if (!FishingAPI.valid()) return@sequence
 
                     val player = client.player ?: return@sequence
                     if (player.fishing?.currentState == FishingHook.FishHookState.BOBBING) return@sequence
@@ -67,6 +63,6 @@ object AutoFishAbility {
                     GenericPlayerAPI.use()
                 }
             }
-        }.runWhen(enabled.state)
+        }.runWhen(AutoFish.observable and enabled.state)
     }
 }
