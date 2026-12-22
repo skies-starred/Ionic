@@ -93,10 +93,10 @@ object AutoDaggers : Module(
     }
 
     private enum class Attunements(val display: String, val ids: Set<String>, val mode: Int) {
-        Ashen("ASHEN ♨", setOf("HEARTFIRE_DAGGER", "BURSTFIRE_DAGGER", "FIREDUST_DAGGER"), 0),
-        Auric("AURIC ♨", setOf("HEARTFIRE_DAGGER", "BURSTFIRE_DAGGER", "FIREDUST_DAGGER"), 1),
-        Spirit("SPIRIT ♨", setOf("HEARTMAW_DAGGER", "BURSTMAW_DAGGER", "MAWDUST_DAGGER"), 2),
-        Crystal("CRYSTAL ♨", setOf("HEARTMAW_DAGGER", "BURSTMAW_DAGGER", "MAWDUST_DAGGER"), 3);
+        Ashen("ASHEN ♨", setOf("STARRED_HEARTFIRE_DAGGER", "HEARTFIRE_DAGGER", "BURSTFIRE_DAGGER", "FIREDUST_DAGGER"), 0),
+        Auric("AURIC ♨", setOf("STARRED_HEARTFIRE_DAGGER", "HEARTFIRE_DAGGER", "BURSTFIRE_DAGGER", "FIREDUST_DAGGER"), 1),
+        Spirit("SPIRIT ♨", setOf("STARRED_HEARTMAW_DAGGER", "HEARTMAW_DAGGER", "BURSTMAW_DAGGER", "MAWDUST_DAGGER"), 2),
+        Crystal("CRYSTAL ♨", setOf("STARRED_HEARTMAW_DAGGER", "HEARTMAW_DAGGER", "BURSTMAW_DAGGER", "MAWDUST_DAGGER"), 3);
 
         companion object {
             fun get(string: String): Attunements? {
