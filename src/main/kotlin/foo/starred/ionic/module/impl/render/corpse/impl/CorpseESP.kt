@@ -84,7 +84,7 @@ object CorpseESP : Module(
             val id = player.mainHandItem.get<GenericKontextItemDataResolver.ID, String>() ?: return@on
 
             if (type.key != null && type.key != id) return@on
-            if (!tracked.removeIf { it.entity == entity }) return@on
+            if (!tracked.removeIf { it.entity.uuid == entity.uuid }) return@on
 
             claimed += entity.position()
         }
