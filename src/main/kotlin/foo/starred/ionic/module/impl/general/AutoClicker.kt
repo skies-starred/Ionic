@@ -10,6 +10,7 @@ import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.storage.JsonStore
 import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.event.impl.GuiEvent
 import foo.starred.ionic.event.impl.InputEvent
 import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.base.Module
@@ -36,11 +37,13 @@ object AutoClicker : Module(
 ) {
     private val left by config.group("Left clicker")
     private val `left$enabled` by left.switch("Enable left clicker")
+    private val `left$toggle` by left.switch("Toggle mode")
     private val `left$key` by left.keybind("Left key")
     private val `left$cps` by left.slider("Left CPS", 3, 5, 20)
 
     private val right by config.group("Right clicker")
     private val `right$enabled` by right.switch("Enable right clicker")
+    private val `right$toggle` by right.switch("Toggle mode")
     private val `right$key` by right.keybind("Right key")
     private val `right$cps` by right.slider("Right CPS", 3, 5, 20)
 
@@ -57,6 +60,9 @@ object AutoClicker : Module(
 
     private var delay0: Int = 0
     private var delay1: Int = 0
+
+    private var state0: Boolean = false
+    private var state1: Boolean = false
 
     init {
         on<TickEvent.Client.Start> {
@@ -75,8 +81,8 @@ object AutoClicker : Module(
             val _right = !whitelist || held in set2.value
             if (!_left && !_right) return@on
 
-            val left = _left && `left$enabled` && GenericInputState.pressed(`left$key`)
-            val right = _right && `right$enabled` && GenericInputState.pressed(`right$key`)
+            val left = _left && `left$enabled` && if (`left$toggle`) state0 else GenericInputState.pressed(`left$key`)
+            val right = _right && `right$enabled` && if (`right$toggle`) state1 else GenericInputState.pressed(`right$key`)
             if (entityOnly && left && !validTarget()) return@on
 
             val hit = client.hitResult as? BlockHitResult
@@ -118,6 +124,40 @@ object AutoClicker : Module(
             if (keyEvent.key() != `left$key`.value) return@on
 
             GenericInputState.press(client.options.keyAttack, false)
+        }
+
+        on<InputEvent.Mouse.Press> {
+            if (MinecraftGui.screen != null) return@on
+
+            if (`left$toggle` && `left$key`.type == InputConstants.Type.MOUSE && buttonInfo.button() == `left$key`.value) {
+                state0 = !state0
+            }
+
+            if (`right$toggle` && `right$key`.type == InputConstants.Type.MOUSE && buttonInfo.button() == `right$key`.value) {
+                state1 = !state1
+            }
+        }
+
+        on<InputEvent.Keyboard.Press> {
+            if (MinecraftGui.screen != null) return@on
+
+            if (`left$toggle` && `left$key`.type == InputConstants.Type.KEYSYM && keyEvent.key() == `left$key`.value) {
+                state0 = !state0
+            }
+
+            if (`right$toggle` && `right$key`.type == InputConstants.Type.KEYSYM && keyEvent.key() == `right$key`.value) {
+                state1 = !state1
+            }
+        }
+
+        on<GuiEvent.Open.Any> {
+            state0 = false
+            state1 = false
+        }
+
+        on<GuiEvent.Close.Any> {
+            state0 = false
+            state1 = false
         }
     }
 
