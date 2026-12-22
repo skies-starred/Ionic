@@ -22,10 +22,12 @@ Ionic currently supports:
 - Auto conversation
 - Auto deployable
 - Auto dojo
+- Auto excavator
 - Auto experiments
 - Auto fish
   - Auto hyperion
-  - Auto FB
+  - Auto frozen blaze
+  - Auto pet swap
 - Auto harp
 - Auto loadout
 - Auto ragnarock
@@ -49,6 +51,7 @@ Ionic currently supports:
 - Ghost ESP
 - Pest ESP
 - Rat ESP
+- Safari ESP
 - Structure scanner
 - Trajectories
 
