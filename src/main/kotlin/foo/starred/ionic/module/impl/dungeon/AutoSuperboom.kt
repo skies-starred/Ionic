@@ -20,8 +20,6 @@ import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
 import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
-import foo.starred.kontext.api.scheduling.scheduler.extensions.clientTicks
-import foo.starred.kontext.api.scheduling.scheduler.extensions.start
 import foo.starred.kontext.api.storage.impl.generic.extension.mutableSet
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
@@ -76,54 +74,58 @@ object AutoSuperboom : Module(
         }
 
         command {
-            "superboom" / "add" {
-                val hit = client.hitResult as? BlockHitResult ?: return@invoke "Not looking at a block!".displayAsMod()
-                val block = client.level?.getBlockState(hit.blockPos)?.block ?: return@invoke
+            "auto" / "superboom".then {
+                "add" {
+                    val hit =
+                        client.hitResult as? BlockHitResult ?: return@invoke "Not looking at a block!".displayAsMod()
+                    val block = client.level?.getBlockState(hit.blockPos)?.block ?: return@invoke
 
-                val id = BuiltInRegistries.BLOCK.getKey(block)
-                if (id.toString() in breakable.value) return@invoke "Block already in breakable list!".displayAsMod()
+                    val id = BuiltInRegistries.BLOCK.getKey(block)
+                    if (id.toString() in breakable.value) return@invoke "Block already in breakable list!".displayAsMod()
 
-                breakable.update { add(id.toString()) }
-                "Added \"${id.path}\" to the breakable block list!".displayAsMod()
-            }
+                    breakable.update { add(id.toString()) }
+                    "Added \"${id.path}\" to the breakable block list!".displayAsMod()
+                }
 
-            "superboom" / "add" / string("block") {
-                val it = "minecraft:${string("block")}"
-                if (Identifier.tryParse(it) == null) return@string "Invalid block id, or format! Try the command \"/nebulune superboom add\" while looking at the block.".displayAsMod()
-                if (it in breakable.value) return@string "Block already in breakable list!".displayAsMod()
+                "add" / string("block") {
+                    val it = "minecraft:${string("block")}"
+                    if (Identifier.tryParse(it) == null) return@string "Invalid block id, or format! Try the command \"/nebulune superboom add\" while looking at the block.".displayAsMod()
+                    if (it in breakable.value) return@string "Block already in breakable list!".displayAsMod()
 
-                breakable.update { add(it) }
-                "Added \"${it.substringAfter(":")}\" to the breakable block list!".displayAsMod()
-            }
+                    breakable.update { add(it) }
+                    "Added \"${it.substringAfter(":")}\" to the breakable block list!".displayAsMod()
+                }
 
-            "superboom" / "remove" {
-                val hit = client.hitResult as? BlockHitResult ?: return@invoke "Not looking at a block!".displayAsMod()
-                val block = client.level?.getBlockState(hit.blockPos)?.block ?: return@invoke
+                "remove" {
+                    val hit =
+                        client.hitResult as? BlockHitResult ?: return@invoke "Not looking at a block!".displayAsMod()
+                    val block = client.level?.getBlockState(hit.blockPos)?.block ?: return@invoke
 
-                val id = BuiltInRegistries.BLOCK.getKey(block)
-                if (id.toString() !in breakable.value) return@invoke "Block not in breakable list!".displayAsMod()
+                    val id = BuiltInRegistries.BLOCK.getKey(block)
+                    if (id.toString() !in breakable.value) return@invoke "Block not in breakable list!".displayAsMod()
 
-                breakable.update { remove(id.toString()) }
-                "Removed \"${id.path}\" from the breakable block list!".displayAsMod()
-            }
+                    breakable.update { remove(id.toString()) }
+                    "Removed \"${id.path}\" from the breakable block list!".displayAsMod()
+                }
 
-            "superboom" / "remove" / string("block") {
-                val it = "minecraft:${string("block")}"
-                if (Identifier.tryParse(it) == null) return@string "Invalid block id, or format! Try the command \"/nebulune superboom add\" while looking at the block.".displayAsMod()
-                if (it !in breakable.value) return@string "Block not in breakable list!".displayAsMod()
+                "remove" / string("block") {
+                    val it = "minecraft:${string("block")}"
+                    if (Identifier.tryParse(it) == null) return@string "Invalid block id, or format! Try the command \"/nebulune superboom add\" while looking at the block.".displayAsMod()
+                    if (it !in breakable.value) return@string "Block not in breakable list!".displayAsMod()
 
-                breakable.update { remove(it) }
-                "Removed \"${it.substringAfter(":")}\" from the breakable block list!".displayAsMod()
-            }
+                    breakable.update { remove(it) }
+                    "Removed \"${it.substringAfter(":")}\" from the breakable block list!".displayAsMod()
+                }
 
-            "supeboom" / "list" {
-                "Breakable block list:".displayAsMod()
+                "list" {
+                    "Breakable block list:".displayAsMod()
 
-                for (block in breakable.value) {
-                    val a = block.substringBefore(":")
-                    val b = block.substringAfter(":")
+                    for (block in breakable.value) {
+                        val a = block.substringBefore(":")
+                        val b = block.substringAfter(":")
 
-                    MinecraftMessages.display(" <dark_gray>- <gray>$a:<r>$b")
+                        MinecraftMessages.display(" <dark_gray>- <gray>$a:<r>$b")
+                    }
                 }
             }
         }

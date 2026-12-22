@@ -116,7 +116,11 @@ object AutoSell : Module(
 
     init {
         command {
-            "autoSell".then {
+            "auto" / "sell".then {
+                "gui" {
+                    AutoSellInventoryUI.open()
+                }
+
                 "add" / "allowed" / string("name") {
                     val name = string("name")
                     if (allowed.value.any { it.equals(name, true) }) return@string "Already exists in the allowed list!".displayAsMod()

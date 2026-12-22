@@ -140,63 +140,65 @@ object AutoClicker : Module(
 
     init {
         command {
-            "ac" / "add" / "left" {
-                val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
-                if (h in set1.value) return@invoke "$h is already in left whitelist!".displayAsMod()
+            "auto" / "clicker".then {
+                "whitelist" / "add" / "left" {
+                    val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
+                    if (h in set1.value) return@invoke "$h is already in left whitelist!".displayAsMod()
 
-                set1.update { add(h) }
-                "Added <green>$h<r> to left whitelist!".displayAsMod()
-            }
+                    set1.update { add(h) }
+                    "Added <green>$h<r> to left whitelist!".displayAsMod()
+                }
 
-            "ac" / "add" / "right" {
-                val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
-                if (h in set2.value) return@invoke "$h is already in right whitelist!".displayAsMod()
+                "whitelist" / "add" / "right" {
+                    val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
+                    if (h in set2.value) return@invoke "$h is already in right whitelist!".displayAsMod()
 
-                set2.update { add(h) }
-                "Added <green>$h<r> to right whitelist!".displayAsMod()
-            }
+                    set2.update { add(h) }
+                    "Added <green>$h<r> to right whitelist!".displayAsMod()
+                }
 
-            "ac" / "remove" / "left" {
-                val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
-                if (h !in set1.value) return@invoke "$h is not in left whitelist!".displayAsMod()
+                "whitelist" / "remove" / "left" {
+                    val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
+                    if (h !in set1.value) return@invoke "$h is not in left whitelist!".displayAsMod()
 
-                set1.update { remove(h) }
-                "Removed <green>$h<r> from left whitelist!".displayAsMod()
-            }
+                    set1.update { remove(h) }
+                    "Removed <green>$h<r> from left whitelist!".displayAsMod()
+                }
 
-            "ac" / "remove" / "right" {
-                val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
-                if (h !in set2.value) return@invoke "$h is not in right whitelist!".displayAsMod()
+                "whitelist" / "remove" / "right" {
+                    val h = held() ?: return@invoke "Hold an item to whitelist.".displayAsMod()
+                    if (h !in set2.value) return@invoke "$h is not in right whitelist!".displayAsMod()
 
-                set2.update { remove(h) }
-                "Removed <green>$h<r> from right whitelist!".displayAsMod()
-            }
+                    set2.update { remove(h) }
+                    "Removed <green>$h<r> from right whitelist!".displayAsMod()
+                }
 
-            "ac" / "clear" / "left" {
-                set1.update { clear() }
-                "Cleared left whitelist.".displayAsMod()
-            }
+                "whitelist" / "clear" / "left" {
+                    set1.update { clear() }
+                    "Cleared left whitelist.".displayAsMod()
+                }
 
-            "ac" / "clear" / "right" {
-                set2.update { clear() }
-                "Cleared right whitelist.".displayAsMod()
-            }
+                "whitelist" / "clear" / "right" {
+                    set2.update { clear() }
+                    "Cleared right whitelist.".displayAsMod()
+                }
 
-            "ac" / "list" {
-                val divider = ("<gray>" + MinecraftChat.repeat("-")).parse()
+                "whitelist" / "list" {
+                    val divider = ("<gray>" + MinecraftChat.repeat("-")).parse()
 
-                "Autoclicker whitelist:".displayAsMod()
-                MinecraftMessages.display(divider)
+                    "Autoclicker whitelist:".displayAsMod()
+                    MinecraftMessages.display(divider)
 
-                MinecraftMessages.display("Left whitelist:")
-                for (s in set1.value) MinecraftMessages.display(" <dark_gray>- <gray>$s".parse())
-                MinecraftMessages.display(divider)
+                    MinecraftMessages.display("Left whitelist:")
+                    for (s in set1.value) MinecraftMessages.display(" <dark_gray>- <gray>$s".parse())
+                    MinecraftMessages.display(divider)
 
-                MinecraftMessages.display("Right whitelist:")
-                for (s in set2.value) MinecraftMessages.display(" <dark_gray>- <gray>$s".parse())
-                MinecraftMessages.display(divider)
+                    MinecraftMessages.display("Right whitelist:")
+                    for (s in set2.value) MinecraftMessages.display(" <dark_gray>- <gray>$s".parse())
+                    MinecraftMessages.display(divider)
 
-                if (!enabled) "Please turn on the feature \"AutoClicker\"".displayAsMod()
+                    if (!enabled) "Please turn on the feature \"AutoClicker\"".displayAsMod()
+                }
             }
         }
     }
