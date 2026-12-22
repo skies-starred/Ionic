@@ -16,6 +16,7 @@ import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.sell.ui.impl.AutoSellInventoryUI
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.chat.message.MinecraftMessages
+import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.api.data.Observable
 import foo.starred.kontext.api.format.extension.string.stripped
@@ -36,6 +37,7 @@ object AutoSell : Module(
 ) {
     private val delay by config.slider("Delay", 6, 2, 10, "ticks")
     private val jitter by config.slider("Jitter", 1, 0, 5, "ticks")
+    private val close by config.switch("Auto close").description("Auto closes UI after selling every item.")
     private val click by config.button("Click to open manager") { AutoSellInventoryUI.open() }
     private val defaults by config.button("Add default items to list") { allowed.value.defaults() }
     private val info by config.information("Command: <red>/ionic autoSell [add|remove|list|clear]")
@@ -50,10 +52,16 @@ object AutoSell : Module(
     private val suffixRegex = Regex(" x\\d+$")
     private val state = Observable(false)
 
+    private var sold = false
+
     private var last = 0L
     private var next = 0L
 
     init {
+        state.observe {
+            sold = false
+        }
+
         on<GuiEvent.Open.Container> {
             IonicScheduler.server(2) {
                 val item = screen.menu.slots.getOrNull(49)?.item ?: return@server
@@ -74,6 +82,8 @@ object AutoSell : Module(
             val now = System.currentTimeMillis()
             if (now - last < next) return@on
 
+            var found = false
+
             for (slot in menu.slots) {
                 if (slot.container !is Inventory) continue
 
@@ -86,11 +96,20 @@ object AutoSell : Module(
                 if (allowed.value.none { name in it }) continue
                 if (blocked.value.any { name in it }) continue
 
+                found = true
+                sold = true
+
                 MinecraftGui.click(menu.containerId, slot.index, clickType = ContainerInput.QUICK_MOVE)
                 last = now
                 next = ((delay + (0..jitter).random()) * 50).toLong()
 
                 break
+            }
+
+            if (!found && sold && close) {
+                IonicScheduler.client(1) {
+                    client.player?.closeContainer()
+                }
             }
         }.runWhen(state)
     }
