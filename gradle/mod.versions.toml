@@ -1,6 +1,6 @@
 [versions]
 id = "ionic"
 name = "Ionic"
-version = "0.0.6"
+version = "0.0.7"
 group = "foo.starred"
 tweaker = "ionic.accesswidener"
