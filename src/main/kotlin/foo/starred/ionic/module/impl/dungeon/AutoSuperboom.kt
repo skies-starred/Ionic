@@ -6,6 +6,7 @@ import com.mojang.serialization.Codec
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.command.command
+import foo.starred.ionic.api.dungeon.impl.DungeonAPI
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
@@ -33,6 +34,7 @@ object AutoSuperboom : Module(
     ConfigCategory.DUNGEON
 ) {
     private val _unused by config.information("Command: <red>/ionic superboom [add|remove]")
+    private val boss by config.switch("Enable in boss", true)
 
     private val minDelay by config.slider("Minimum delay", 1, 1, 5, "ticks")
     private val maxDelay by config.slider("Maximum delay", 3, 1, 5, "ticks")
@@ -51,6 +53,8 @@ object AutoSuperboom : Module(
     init {
         on<PlayerEvent.Attack.Block> {
             if (MinecraftGui.screen != null) return@on
+            if (!boss && DungeonAPI.boss.value) return@on
+
             val inventory = MinecraftInventory.instance ?: return@on
 
             val block = client.level?.getBlockState(pos)?.block ?: return@on
