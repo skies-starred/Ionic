@@ -10,10 +10,13 @@ import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
 import foo.starred.ionic.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.ionic.event.impl.LocationEvent
 import foo.starred.ionic.event.impl.MessageEvent
+import foo.starred.ionic.event.impl.PacketEvent
+import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.event.impl.WorldRenderEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.trevor.data.TrevorMobRarity
 import foo.starred.kontext.abstraction.chat.command.MinecraftCommands
+import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.text.measurer.MinecraftFontMeasurer
 import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer
 import foo.starred.kontext.abstraction.title.MinecraftTitle
@@ -27,6 +30,7 @@ import foo.starred.kontext.api.text.parser.impl.parse
 import foo.starred.parallax.api.primitives.ParallaxBox
 import foo.starred.parallax.api.primitives.ParallaxLine
 import net.minecraft.network.chat.ClickEvent
+import net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.animal.chicken.Chicken
 import net.minecraft.world.entity.animal.cow.Cow
@@ -88,22 +92,40 @@ object TrevorHelper : Module(
 
     private var cooldown = 0
     private var rarity: TrevorMobRarity? = null
+    private var target: LivingEntity? = null
 
     init {
         on<LocationEvent.Server.Connect> {
             cooldown = 0
             rarity = null
+            target = null
         }
 
-        on<WorldRenderEvent.Entity> {
+        on<PacketEvent.Process.Post, ClientboundUpdateAttributesPacket> {
+            if (rarity == null) return@on
+
+            val entity = client.level?.getEntity(entityId) as? LivingEntity ?: return@on
+            if (!entity.matches()) return@on
+
+            target = entity
+        }
+
+        on<TickEvent.Client.End> {
+            if (target?.isAlive == false) {
+                target = null
+            }
+
+            if (ticks % 20 == 0) {
+                scan()
+            }
+        }
+
+        on<WorldRenderEvent.Extract> {
             if (!esp) return@on
 
             val rarity = rarity ?: return@on
-            val entity = entity as? LivingEntity ?: return@on
-            if (entity::class !in animals) return@on
-
-            val health = if (entity is Horse) entity.serverMaxHealth / 2f else entity.serverMaxHealth
-            if (health != rarity.hp) return@on
+            val entity = target ?: return@on
+            if (!entity.isAlive) return@on
 
             ParallaxBox.frame(entity.renderAABB(), rarity.color, depth = false)
 
@@ -115,6 +137,7 @@ object TrevorHelper : Module(
         on<MessageEvent.Chat.Receive> {
             startRegex.matchEntire(stripped)?.let { result ->
                 rarity = TrevorMobRarity.get(result.groupValues[1]) ?: return@let
+                target = null
                 cooldown = IonicScheduler.ticks.client + 400
 
                 IonicScheduler.client(400) {
@@ -122,7 +145,7 @@ object TrevorHelper : Module(
                     if (!alert) return@client
 
                     `alert$sound`.play()
-                    MinecraftTitle.display(`alert$message`)
+                    MinecraftTitle.display(`alert$message`.parse())
                 }
 
                 return@on
@@ -130,6 +153,7 @@ object TrevorHelper : Module(
 
             if (stripped == "Return to the Trapper soon to get a new animal to hunt!") {
                 rarity = null
+                target = null
 
                 if (!call) {
                     return@on
@@ -152,5 +176,32 @@ object TrevorHelper : Module(
                 MinecraftCommands.server(command)
             }
         }
+    }
+
+    private fun scan() {
+        if (rarity == null) return
+        if (target != null) return
+
+        val entities = client.level?.entitiesForRendering() ?: return
+        for (entity in entities) {
+            if (entity !is LivingEntity) continue
+            if (!entity.isAlive) continue
+            if (entity::class !in animals) continue
+            if (!entity.matches()) continue
+
+            target = entity
+            return
+        }
+    }
+
+    private fun LivingEntity.matches(): Boolean {
+        if (this::class !in animals) return false
+        val hp = rarity?.hp ?: return false
+
+        val max = serverMaxHealth
+        if (max == hp) return true
+        if (this is Horse && max == hp * 2f) return true
+
+        return false
     }
 }
