@@ -1,5 +1,6 @@
 package foo.starred.ionic.module.impl.general.excavator.solver
 
+import com.google.gson.JsonObject
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.network.http.NetworkAPI.request
 import java.util.concurrent.ConcurrentHashMap
@@ -12,9 +13,13 @@ object AutoExcavatorSolver {
 
     init {
         "https://data.starred.foo/ionic/excavator.json".request {
-            success<Map<String, LongArray>> {
-                for ((tiles, masks) in it) {
-                    fossils[tiles.toInt()] = masks
+            success<JsonObject> { json ->
+                for ((tiles, value) in json.entrySet()) {
+                    val array = value.asJsonArray
+
+                    fossils[tiles.toInt()] = LongArray(array.size()) {
+                        array[it].asLong
+                    }
                 }
             }
         }
@@ -22,7 +27,7 @@ object AutoExcavatorSolver {
 
     fun solve(dirt: Long, fossil: Long, invalid: Long, progress: Double?, max: Int, loot: Boolean): Int {
         if (dirt == 0L) return -1
-        if (fossils.isEmpty()) return if (loot) dirt.countTrailingZeroBits() else -1
+        if (fossils.isEmpty()) return -1
 
         val revealed = fossil.countOneBits()
         val misses = invalid.countOneBits()
