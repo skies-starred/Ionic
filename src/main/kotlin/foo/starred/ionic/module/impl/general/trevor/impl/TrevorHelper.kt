@@ -56,7 +56,7 @@ object TrevorHelper : Module(
     private val `alert$message` by config.input("Alert message", "<red>Cooldown ended!")
     private val `alert$sound` by config.sound("Alert sound")
 
-    private val hud = config.hud("Cooldown timer") {
+    private val hud by config.hud("Cooldown timer") {
         val example = "Cooldown: §c12.4s".formattedText()
 
         preview {
