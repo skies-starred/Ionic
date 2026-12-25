@@ -9,7 +9,7 @@ enum class DungeonFloor(val boss: String) {
     F4("Thorn"),
     F5("Livid"),
     F6("Sadan"),
-    F7("Necron"),
+    F7("Maxor"),
 
     M1("Bonzo"),
     M2("Scarf"),
@@ -17,7 +17,7 @@ enum class DungeonFloor(val boss: String) {
     M4("Thorn"),
     M5("Livid"),
     M6("Sadan"),
-    M7("Necron");
+    M7("Maxor");
 
     val master: Boolean = ordinal > 7
 
