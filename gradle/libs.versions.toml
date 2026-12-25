@@ -16,7 +16,7 @@ klassgraph = "2026.10.1"
 kontext = "2026.12.4"
 cascade = "2026.12.2"
 parallax = "2026.12.3"
-updater = "2026.12.2"
+updater = "2026.12.3"
 
 [libraries]
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
