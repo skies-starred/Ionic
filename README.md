@@ -58,8 +58,11 @@ Ionic currently supports:
 ### Slayer
 - Anti boss grief
 - Auto dagger
+- Auto holy ice
 - Auto soulcry
+- Auto steak
 - Auto twilight
+- Auto vampire tasks
 - Boss ESP
 - Miniboss ESP
 
