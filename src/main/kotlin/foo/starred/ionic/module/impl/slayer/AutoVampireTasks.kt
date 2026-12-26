@@ -33,8 +33,11 @@ object AutoVampireTasks : Module(
     private val rotate by config.slider("Rotation time", 200, 100, 300, "ms")
 
     private val fighting = Observable(false)
+
     private var task: SchedulerTask? = null
+
     private var next = 0
+    private var last = ""
 
     init {
         fighting.observe {
@@ -64,14 +67,16 @@ object AutoVampireTasks : Module(
             if (!stripped.startsWith("Impel: ")) return@on
 
             val now = IonicScheduler.ticks.client
-            if (now < next) return@on
-            next = now + 50
+            val action = stripped.removePrefix("Impel: ").substringBeforeLast(" ")
+            if (now < next && action == last) return@on
 
-            when {
-                "CLICK UP" in stripped -> click(-75f)
-                "CLICK DOWN" in stripped -> click(75f)
-                "JUMP" in stripped -> hold(MovementPlayerAPI::jump, 2)
-                "SNEAK" in stripped -> hold(MovementPlayerAPI::sneak, 4)
+            last = action
+            next = now + 50
+            when (action) {
+                "CLICK UP" -> click(-75f)
+                "CLICK DOWN" -> click(75f)
+                "JUMP" -> hold(MovementPlayerAPI::jump, 2)
+                "SNEAK" -> hold(MovementPlayerAPI::sneak, 4)
             }
         }.runWhen(fighting)
     }
@@ -120,5 +125,6 @@ object AutoVampireTasks : Module(
         task?.cancel()
         task = null
         next = 0
+        last = ""
     }
 }
