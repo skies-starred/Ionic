@@ -21,6 +21,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 
 @LoadableIonicModule
 @IonicModuleScope(islands = [PresetSkyBlockIsland.DWARVEN_MINES])
@@ -94,6 +95,7 @@ object AutoExcavator : Module(
 
         var dirt = 0L
         var fossil = 0L
+        var highlighted = 0L
         var invalid = 0L
         var charges = -1
         var seen = false
@@ -102,6 +104,17 @@ object AutoExcavator : Module(
         for (index in 0 until 54) {
             val stack = menu.slots.getOrNull(index)?.item ?: continue
             if (stack.isEmpty) continue
+
+            if (stack.item == Items.STAINED_GLASS_PANE.lime()) {
+                val remaining = stack.number(left)?.toInt()
+                if (remaining != null) {
+                    seen = true
+                    highlighted = highlighted or (1L shl index)
+
+                    if (charges == -1) charges = remaining
+                    continue
+                }
+            }
 
             when (stack.hoverName.stripped()) {
                 "Dirt" -> {
@@ -144,6 +157,10 @@ object AutoExcavator : Module(
 
         if (charges == 0) {
             return -1
+        }
+
+        if (highlighted != 0L) {
+            return highlighted.countTrailingZeroBits()
         }
 
         if (dirt == 0L) {

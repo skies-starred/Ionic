@@ -57,7 +57,7 @@ object AutoExcavatorSolver {
             return best
         }
 
-        if (total == 0 && loot) {
+        if (loot) {
             return dirt.countTrailingZeroBits()
         }
 
