@@ -8,6 +8,7 @@ import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
 import foo.starred.ionic.event.impl.MessageEvent
+import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.refill.data.AutoRefillItemData
 import foo.starred.kbus.extensions.runWhen
@@ -23,29 +24,26 @@ object AutoRefill : Module(
     "Automatically refills selected items",
     ConfigCategory.GENERAL
 ) {
+    private val dungeonItems = AutoRefillItemData.entries.filter { it != AutoRefillItemData.ENDER_PEARL }
     private val dungeons by config.group("Dungeons")
     private val `dungeons$start` by dungeons.switch("Refill on dungeon start", true)
     private val `dungeons$puzzle` by dungeons.switch("Get draft on puzzle fail", true)
-    private val `dungeons$start$refill` by dungeons.multiSelector("Items to refill", AutoRefillItemData.entries.map { it.display }, AutoRefillItemData.entries.map { it.ordinal })
+    private val `dungeons$start$refill` by dungeons.multiSelector("Items to refill", dungeonItems.map { it.display }, dungeonItems.map { it.ordinal })
 
     private val kuudra by config.group("Kuudra")
-    private val `kuudra$pearl` by kuudra.switch("Refill pearls on supply", true)
     private val `kuudra$build` by kuudra.switch("Refill toxic on build end", true)
     private val `kuudra$build$amount` by kuudra.slider("Toxic amount to get", 32, 1, 64)
 
-    private val kuudraRegex = Regex("(?:\\[[^]]*] )?(?<user>\\w+) recovered one of Elle's supplies! \\(\\d+/\\d+\\)")
+    private val interval by config.group("Interval")
+    private val `interval$pearl` by interval.switch("Refill pearls", true)
+    private val `interval$interval` by interval.slider("Interval (seconds)", 30, 5, 120)
+    private val `interval$dungeons` by interval.switch("Only work in dungeons", false)
+    private val `interval$kuudra` by interval.switch("Only work in Kuudra", false)
 
     init {
         on<MessageEvent.Chat.Receive> {
-            when {
-                `kuudra$pearl` -> {
-                    val name = kuudraRegex.matchEntire(stripped)?.groups["user"]?.value
-                    if (name == client.user.name) AutoRefillItemData.ENDER_PEARL.refill()
-                }
-
-                `kuudra$build` && stripped == "[NPC] Elle: Phew! The Ballista is finally ready! It should be strong enough to tank Kuudra's blows now!" -> {
-                    toxic(`kuudra$build$amount`)
-                }
+            if (`kuudra$build` && stripped == "[NPC] Elle: Phew! The Ballista is finally ready! It should be strong enough to tank Kuudra's blows now!") {
+                toxic(`kuudra$build$amount`)
             }
         }.runWhen(PresetSkyBlockIsland.KUUDRA.state)
 
@@ -56,12 +54,29 @@ object AutoRefill : Module(
             }
 
             if (`dungeons$start` && stripped == "[NPC] Mort: Here, I found this map when I first entered the dungeon.") {
-                for (entry in AutoRefillItemData.entries) {
+                for (entry in dungeonItems) {
                     if (entry.ordinal !in `dungeons$start$refill`) continue
                     entry.refill()
                 }
             }
         }.runWhen(PresetSkyBlockIsland.THE_CATACOMBS.state)
+
+        on<TickEvent.Client.End> {
+            if (!`interval$dungeons` && !`interval$kuudra`) pearls(ticks)
+        }
+
+        on<TickEvent.Client.End> {
+            if (`interval$dungeons`) pearls(ticks)
+        }.runWhen(PresetSkyBlockIsland.THE_CATACOMBS.state)
+
+        on<TickEvent.Client.End> {
+            if (`interval$kuudra`) pearls(ticks)
+        }.runWhen(PresetSkyBlockIsland.KUUDRA.state)
+    }
+
+    private fun pearls(ticks: Int) {
+        if (!`interval$pearl` || ticks % (`interval$interval` * 20) != 0) return
+        AutoRefillItemData.ENDER_PEARL.refill()
     }
 
     private fun toxic(amount: Int) {
