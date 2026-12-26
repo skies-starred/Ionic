@@ -14,7 +14,6 @@ import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
 import foo.starred.ionic.event.impl.EntityEvent
 import foo.starred.ionic.event.impl.SlayerEvent
 import foo.starred.ionic.module.base.Module
-import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.abstraction.inventory.MinecraftInventory
 import foo.starred.kontext.api.item.extension.get
