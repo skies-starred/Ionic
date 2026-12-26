@@ -59,6 +59,7 @@ Ionic currently supports:
 - Anti boss grief
 - Auto dagger
 - Auto holy ice
+- Auto melon heal
 - Auto soulcry
 - Auto steak
 - Auto twilight
