@@ -24,9 +24,9 @@ import foo.starred.cascade.primitives.impl.RoundedRectanglePrimitive.Companion.r
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.screen.CascadeScreen
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
-import foo.starred.ionic.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.ionic.module.impl.general.sell.impl.AutoSell
 import foo.starred.ionic.module.impl.general.sell.ui.data.AutoSellInventorySlotData
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.api.format.extension.string.stripped
 import foo.starred.kontext.api.text.parser.impl.parse

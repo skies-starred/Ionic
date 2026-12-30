@@ -8,7 +8,7 @@ import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.command.command
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.time.IonicScheduler
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.GuiEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.kbus.extensions.runWhen
@@ -22,7 +22,6 @@ import foo.starred.kontext.api.scheduling.scheduler.data.tasks.base.SchedulerTas
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.item.Items
-import kotlin.collections.singleOrNull
 
 @LoadableIonicModule
 @IonicModuleScope(skyblock = true)

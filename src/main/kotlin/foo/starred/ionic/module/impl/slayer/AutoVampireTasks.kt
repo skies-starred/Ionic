@@ -8,7 +8,7 @@ import foo.starred.ionic.api.player.movement.MovementPlayerAPI
 import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
 import foo.starred.ionic.api.slayer.enums.type.impl.SlayerBoss
 import foo.starred.ionic.api.time.IonicScheduler
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.PacketEvent
 import foo.starred.ionic.event.impl.SlayerEvent
 import foo.starred.ionic.module.base.Module

@@ -9,7 +9,7 @@ import foo.starred.ionic.api.command.command
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.storage.JsonStore
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.GuiEvent
 import foo.starred.ionic.event.impl.InputEvent
 import foo.starred.ionic.event.impl.TickEvent
@@ -23,11 +23,11 @@ import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
 import foo.starred.kontext.api.storage.impl.generic.extension.mutableSet
 import foo.starred.kontext.api.text.parser.impl.parse
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.decoration.ArmorStand
 
 @LoadableIonicModule
 object AutoClicker : Module(

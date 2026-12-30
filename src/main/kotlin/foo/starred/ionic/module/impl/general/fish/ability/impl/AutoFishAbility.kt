@@ -8,8 +8,8 @@ import foo.starred.ionic.api.player.rotation.RotationPlayerAPI
 import foo.starred.ionic.api.skyblock.fishing.impl.FishingAPI
 import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.event.core.on
-import foo.starred.ionic.module.impl.general.fish.ability.data.AutoFishAbilityData
 import foo.starred.ionic.event.impl.FishingEvent
+import foo.starred.ionic.module.impl.general.fish.ability.data.AutoFishAbilityData
 import foo.starred.ionic.module.impl.general.fish.impl.AutoFish
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.client

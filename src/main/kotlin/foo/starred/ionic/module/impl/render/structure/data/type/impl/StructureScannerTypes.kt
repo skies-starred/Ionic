@@ -1,8 +1,8 @@
 package foo.starred.ionic.module.impl.render.structure.data.type.impl
 
 import foo.starred.ionic.module.impl.render.structure.data.quarter.StructureScannerQuarter
-import foo.starred.ionic.module.impl.render.structure.data.type.builder.step.StructureStepBuilder
 import foo.starred.ionic.module.impl.render.structure.data.type.builder.pattern.StructurePatternBuilder.Companion.pattern
+import foo.starred.ionic.module.impl.render.structure.data.type.builder.step.StructureStepBuilder
 import foo.starred.ionic.module.impl.render.structure.impl.StructureScanner
 import foo.starred.kontext.api.format.impl.string.StringFormatter
 import net.minecraft.core.BlockPos

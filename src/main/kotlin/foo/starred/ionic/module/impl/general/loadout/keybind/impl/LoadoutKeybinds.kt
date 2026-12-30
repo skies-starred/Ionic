@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.time.IonicScheduler
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.GuiEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.loadout.keybind.data.LoadoutKeybindSlot

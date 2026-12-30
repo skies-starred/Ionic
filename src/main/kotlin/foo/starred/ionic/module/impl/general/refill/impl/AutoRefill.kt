@@ -6,7 +6,7 @@ import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.MessageEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.general.refill.data.AutoRefillItemData

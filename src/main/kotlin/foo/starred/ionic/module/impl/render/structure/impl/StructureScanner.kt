@@ -6,7 +6,7 @@ import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.LevelEvent
 import foo.starred.ionic.event.impl.LocationEvent
 import foo.starred.ionic.event.impl.WorldRenderEvent
@@ -15,13 +15,7 @@ import foo.starred.ionic.module.impl.render.structure.data.type.impl.StructureSc
 import foo.starred.kontext.api.format.extension.color.alpha
 import foo.starred.parallax.api.primitives.ParallaxBox
 import foo.starred.parallax.api.primitives.ParallaxText
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancelChildren
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.chunk.LevelChunk

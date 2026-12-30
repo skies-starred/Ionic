@@ -5,7 +5,7 @@ import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.messaging.impl.MessagingAPI.displayAsMod
 import foo.starred.ionic.api.slayer.SlayerAPI
 import foo.starred.ionic.api.slayer.enums.type.impl.SlayerBoss
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.PlayerEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.kontext.abstraction.input.impl.GenericInputState

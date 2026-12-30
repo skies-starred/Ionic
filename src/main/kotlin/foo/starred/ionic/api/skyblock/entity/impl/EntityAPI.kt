@@ -37,13 +37,12 @@
 package foo.starred.ionic.api.skyblock.entity.impl
 
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
-import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.api.skyblock.entity.duck.EntityDuck
+import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.ionic.event.core.on
 import foo.starred.ionic.event.impl.EntityEvent
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.api.format.extension.string.stripped
-import foo.starred.kontext.api.scheduling.scheduler.extensions.clientTicks
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
@@ -54,7 +53,6 @@ import net.minecraft.world.entity.monster.spider.CaveSpider
 import net.minecraft.world.entity.monster.spider.Spider
 import java.lang.ref.WeakReference
 import kotlin.math.abs
-import kotlin.text.get
 
 @LoadableIonicModule
 object EntityAPI {

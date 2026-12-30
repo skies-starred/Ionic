@@ -5,12 +5,8 @@ package foo.starred.ionic.module.impl.render.safari.impl
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
-import foo.starred.ionic.event.impl.EntityEvent
-import foo.starred.ionic.event.impl.LocationEvent
-import foo.starred.ionic.event.impl.PacketEvent
-import foo.starred.ionic.event.impl.TickEvent
-import foo.starred.ionic.event.impl.WorldRenderEvent
+import foo.starred.ionic.config.category.ConfigCategory
+import foo.starred.ionic.event.impl.*
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.render.safari.data.biome.SafariBiomeData
 import foo.starred.ionic.module.impl.render.safari.data.mob.SafariMobData

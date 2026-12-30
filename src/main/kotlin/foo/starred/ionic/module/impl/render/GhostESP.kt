@@ -3,11 +3,10 @@ package foo.starred.ionic.module.impl.render
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.WorldRenderEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.kbus.extensions.runWhen
-import foo.starred.kontext.abstraction.chat.color.MinecraftColors
 import foo.starred.kontext.api.entity.extension.renderVec3
 import foo.starred.kontext.api.entity.extension.serverHealth
 import foo.starred.kontext.api.entity.extension.serverMaxHealth

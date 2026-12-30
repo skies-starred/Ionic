@@ -8,7 +8,7 @@ import foo.starred.ionic.api.dungeon.impl.DungeonAPI
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.ionic.api.player.generic.GenericPlayerAPI
 import foo.starred.ionic.api.time.IonicScheduler
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.MessageEvent
 import foo.starred.ionic.module.base.Module
 

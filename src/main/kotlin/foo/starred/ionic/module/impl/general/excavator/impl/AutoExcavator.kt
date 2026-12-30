@@ -5,7 +5,7 @@ package foo.starred.ionic.module.impl.general.excavator.impl
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.location.island.impl.PresetSkyBlockIsland
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.GuiEvent
 import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.module.base.Module

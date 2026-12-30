@@ -1,12 +1,12 @@
 package foo.starred.ionic.module.impl.render.trajectory.impl
 
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
-import foo.starred.ionic.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.WorldRenderEvent
 import foo.starred.ionic.module.base.Module
 import foo.starred.ionic.module.impl.render.trajectory.compute.impl.BowTrajectoryCompute
 import foo.starred.ionic.module.impl.render.trajectory.compute.impl.PearlTrajectoryCompute
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.api.entity.extension.renderAABB
 import foo.starred.kontext.api.format.extension.color.alpha

@@ -13,12 +13,7 @@ import foo.starred.kontext.api.entity.extension.renderVec3
 import kotlinx.coroutines.CompletableDeferred
 import net.minecraft.util.Mth
 import net.minecraft.world.phys.Vec3
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.atan2
-import kotlin.math.min
-import kotlin.math.pow
-import kotlin.math.sqrt
+import kotlin.math.*
 
 object RotationPlayerAPI {
     private var pending: CompletableDeferred<Unit>? = null

@@ -3,13 +3,13 @@ package foo.starred.ionic.module.impl.slayer
 import foo.starred.ionic.annotation.impl.IonicModuleScope
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.api.slayer.enums.type.impl.SlayerMini
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
-import foo.starred.ionic.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.LocationEvent
 import foo.starred.ionic.event.impl.SlayerEvent
 import foo.starred.ionic.event.impl.TickEvent
 import foo.starred.ionic.event.impl.WorldRenderEvent
 import foo.starred.ionic.module.base.Module
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.api.entity.extension.renderAABB
 import foo.starred.kontext.api.entity.extension.renderVec3
 import foo.starred.parallax.api.primitives.ParallaxBox

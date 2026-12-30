@@ -8,7 +8,7 @@ import foo.starred.ionic.api.skyblock.mayor.enums.MayorCandidate
 import foo.starred.ionic.api.skyblock.mayor.enums.MayorPerk
 import foo.starred.ionic.api.time.IonicScheduler
 import foo.starred.kontext.api.data.Observable
-import java.util.EnumSet
+import java.util.*
 import kotlin.time.Duration.Companion.minutes
 
 @LoadableIonicModule

@@ -7,11 +7,7 @@ import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.api.format.impl.string.StringFormatter
 import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
-import net.minecraft.world.entity.Display
-import net.minecraft.world.entity.Entity
-import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.EntityTypes
-import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.entity.*
 import net.minecraft.world.entity.animal.fish.TropicalFish
 import net.minecraft.world.entity.animal.parrot.Parrot
 import net.minecraft.world.entity.decoration.ArmorStand
@@ -21,7 +17,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.ShulkerBoxBlock
-import java.util.IdentityHashMap
+import java.util.*
 
 enum class SafariMobData(
     val biome: SafariBiomeData,

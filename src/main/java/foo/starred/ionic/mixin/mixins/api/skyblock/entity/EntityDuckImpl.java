@@ -35,8 +35,8 @@
 
 package foo.starred.ionic.mixin.mixins.api.skyblock.entity;
 
-import foo.starred.ionic.api.skyblock.entity.impl.EntityAPI;
 import foo.starred.ionic.api.skyblock.entity.duck.EntityDuck;
+import foo.starred.ionic.api.skyblock.entity.impl.EntityAPI;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import org.jetbrains.annotations.NotNull;

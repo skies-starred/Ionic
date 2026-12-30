@@ -2,11 +2,7 @@ package foo.starred.ionic.event.dispatcher
 
 import foo.starred.ionic.annotation.impl.LoadableIonicModule
 import foo.starred.ionic.event.core.on
-import foo.starred.ionic.event.impl.EntityEvent
-import foo.starred.ionic.event.impl.MessageEvent
-import foo.starred.ionic.event.impl.PacketEvent
-import foo.starred.ionic.event.impl.ScoreboardEvent
-import foo.starred.ionic.event.impl.WorldRenderEvent
+import foo.starred.ionic.event.impl.*
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.client.extension.mainThread
 import foo.starred.kontext.core.event.impl.KontextEvents

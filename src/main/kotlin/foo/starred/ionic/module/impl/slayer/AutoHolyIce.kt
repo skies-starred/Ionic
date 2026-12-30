@@ -10,7 +10,7 @@ import foo.starred.ionic.api.skyblock.entity.duck.EntityDuck.Companion.parent
 import foo.starred.ionic.api.slayer.SlayerAPI
 import foo.starred.ionic.api.slayer.enums.type.impl.SlayerBoss
 import foo.starred.ionic.api.time.IonicScheduler
-import foo.starred.ionic.config.dsl.impl.category.ConfigCategory
+import foo.starred.ionic.config.category.ConfigCategory
 import foo.starred.ionic.event.impl.EntityEvent
 import foo.starred.ionic.event.impl.SlayerEvent
 import foo.starred.ionic.module.base.Module

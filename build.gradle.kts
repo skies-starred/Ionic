@@ -39,6 +39,7 @@ dependencies {
     shadow(libs.kommand)
     shadow(libs.klassgraph)
     shadow(libs.kontext.find())
+    shadow(libs.konfig.find())
     shadow(libs.cascade.find())
     shadow(libs.parallax.find())
     shadow(libs.updater.find())

@@ -3,8 +3,8 @@ package foo.starred.ionic.module.impl.general.sell.ui.data
 import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
 import foo.starred.cascade.primitives.impl.ItemPrimitive
 import foo.starred.cascade.primitives.impl.RoundedRectanglePrimitive
-import foo.starred.ionic.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.ionic.module.impl.general.sell.impl.AutoSell
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.api.format.extension.string.stripped
 
