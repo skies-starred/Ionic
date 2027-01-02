@@ -68,6 +68,7 @@ Ionic currently supports:
 - Miniboss ESP
 
 ### Dungeons
+- Auto croesus
 - Auto close chest
 - Auto superboom
 - Auto ultimate
